@@ -1,6 +1,6 @@
 import { useDraw } from './hooks/useDraw';
 import { Background } from './components/Background/Background';
-import { ConfigPanel } from './components/ConfigPanel/ConfigPanel';
+import { FileImport } from './components/FileImport/FileImport';
 import { DrawButton } from './components/DrawButton/DrawButton';
 import { GroupCard } from './components/GroupCard/GroupCard';
 import './App.css';
@@ -10,19 +10,18 @@ import './App.css';
  */
 function App() {
   const {
-    teamCount,
-    setTeamCount,
-    groupCount,
-    setGroupCount,
     drawCount,
     setDrawCount,
+    importedData,
     isDrawing,
     isComplete,
     groups,
     error,
     currentDrawingGroup,
+    handleImport,
     startDraw,
-    reset
+    reset,
+    fullReset
   } = useDraw();
 
   const handleCopyResult = () => {
@@ -30,7 +29,7 @@ function App() {
       const selected = g.selectedTeams.map(t => t.id).join('、');
       return `第${g.groupId}组：${selected}`;
     }).join('\n');
-    
+
     navigator.clipboard.writeText(resultText).then(() => {
       alert('结果已复制到剪贴板！');
     });
@@ -45,17 +44,15 @@ function App() {
             <span className="title-icon">🎓</span>
             答辩抽签系统
           </h1>
-          <p className="subtitle">M支队伍分成N组，每组抽出X支参与答辩</p>
+          <p className="subtitle">导入队伍表格，从每组随机抽出X支答辩代表</p>
         </header>
 
         <main className="main">
-          <ConfigPanel
-            teamCount={teamCount}
-            setTeamCount={setTeamCount}
-            groupCount={groupCount}
-            setGroupCount={setGroupCount}
+          <FileImport
+            onImport={handleImport}
             drawCount={drawCount}
             setDrawCount={setDrawCount}
+            importedData={importedData}
             disabled={isDrawing}
           />
 
@@ -67,13 +64,13 @@ function App() {
 
           <DrawButton
             onDraw={startDraw}
-            onReset={reset}
+            onReset={isComplete ? reset : fullReset}
             isDrawing={isDrawing}
             isComplete={isComplete}
-            disabled={false}
+            disabled={!importedData}
           />
 
-          {isDrawing && currentDrawingGroup > 0 && (
+          {isDrawing && currentDrawingGroup && (
             <div className="drawing-status">
               正在第 {currentDrawingGroup} 组抽签...
             </div>

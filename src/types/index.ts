@@ -1,20 +1,16 @@
 export interface Team {
   id: string;
+  groupId: string;
   isSelected: boolean;
 }
 
 export interface TeamGroup {
-  groupId: number;
+  groupId: string;
   teams: Team[];
   selectedTeams: Team[];
 }
 
-export interface AppState {
-  teamCount: number;
-  groupCount: number;
-  drawCount: number;
-  isDrawing: boolean;
-  isComplete: boolean;
-  groups: TeamGroup[];
-  error: string | null;
+export interface ImportData {
+  teams: Team[];
+  groupIds: string[];
 }

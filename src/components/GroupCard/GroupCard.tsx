@@ -15,7 +15,7 @@ export function GroupCard({ group, isCurrentlyDrawing, animationDelay }: GroupCa
   const hasSelectedTeams = group.selectedTeams.length > 0;
 
   return (
-    <div 
+    <div
       className={`group-card ${isCurrentlyDrawing ? 'drawing' : ''} ${hasSelectedTeams ? 'completed' : ''}`}
       style={{ animationDelay: `${animationDelay}ms` }}
     >
@@ -27,9 +27,9 @@ export function GroupCard({ group, isCurrentlyDrawing, animationDelay }: GroupCa
           </span>
         )}
       </div>
-      
+
       <div className="group-teams">
-        {group.teams.map((team, index) => (
+        {group.teams.map((team) => (
           <TeamBadge
             key={team.id}
             id={team.id}
