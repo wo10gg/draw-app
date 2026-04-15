@@ -1,0 +1,9 @@
+services:
+  draw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: draw-app
+    ports:
+      - "8889:80"
+    restart: unless-stopped
