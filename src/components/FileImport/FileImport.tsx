@@ -5,8 +5,6 @@ import './FileImport.css';
 
 interface FileImportProps {
   onImport: (data: ImportData) => void;
-  drawCount: number;
-  setDrawCount: (value: number) => void;
   importedData: ImportData | null;
   disabled: boolean;
 }
@@ -14,7 +12,7 @@ interface FileImportProps {
 /**
  * 文件导入组件 - 支持Excel/CSV导入队伍和分组数据
  */
-export function FileImport({ onImport, drawCount, setDrawCount, importedData, disabled }: FileImportProps) {
+export function FileImport({ onImport, importedData, disabled }: FileImportProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [fileName, setFileName] = useState<string>('');
@@ -66,11 +64,6 @@ export function FileImport({ onImport, drawCount, setDrawCount, importedData, di
     if (!disabled) fileInputRef.current?.click();
   };
 
-  const handleDrawCountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value) || 0;
-    setDrawCount(value);
-  };
-
   return (
     <div className="file-import-panel">
       <div
@@ -116,24 +109,6 @@ export function FileImport({ onImport, drawCount, setDrawCount, importedData, di
       {parseError && (
         <div className="parse-error">
           <span>⚠️</span> {parseError}
-        </div>
-      )}
-
-      {importedData && (
-        <div className="draw-count-section">
-          <label className="draw-count-label">
-            <span className="config-icon">🎯</span>
-            每组抽签数量 (X)
-          </label>
-          <input
-            type="number"
-            className="draw-count-input"
-            value={drawCount}
-            onChange={handleDrawCountChange}
-            min={1}
-            max={50}
-            disabled={disabled}
-          />
         </div>
       )}
 

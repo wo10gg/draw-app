@@ -83,15 +83,17 @@ export function shuffleArray<T>(array: T[]): T[] {
  * 按分组编号将队伍分组
  * @param teams 队伍数组
  * @param groupIds 分组编号数组
+ * @param defaultDrawCount 默认抽签数量
  * @returns 分组结果
  */
-export function groupTeamsByGroupId(teams: Team[], groupIds: string[]): TeamGroup[] {
+export function groupTeamsByGroupId(teams: Team[], groupIds: string[], defaultDrawCount: number = 2): TeamGroup[] {
   return groupIds.map(gid => {
     const groupTeams = teams.filter(t => t.groupId === gid);
     return {
       groupId: gid,
       teams: groupTeams,
-      selectedTeams: []
+      selectedTeams: [],
+      drawCount: defaultDrawCount
     };
   });
 }

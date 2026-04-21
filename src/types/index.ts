@@ -8,6 +8,7 @@ export interface TeamGroup {
   groupId: string;
   teams: Team[];
   selectedTeams: Team[];
+  drawCount: number;
 }
 
 export interface ImportData {
